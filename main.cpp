@@ -3,29 +3,41 @@
 
 const long double pi = 3.141592653589793238462643383279502884197169399375105L;
 
-int lowest = 99733;
-int highest = 500000;
+long long int lowest = 2774848045;
+long long int highest = 100000000000;
+long long int range = highest-lowest;
 // int iterationRange = 50000;
 
-long double closest = 3L;
+// int statusEveryNth = 10000;
 
-int a = 1;
-int b = 1;
+long double closest = 312689L / 99532L;
+
+long long int a = 8717442233;
+long long int b = lowest;
 
 int main()
 {
-	for (int x = lowest; x < highest; x++)
+	for (long long int d = lowest; d < highest; d++)
 	{
-		for (int y = b; y < highest; y ++)
+		/*
+		if ((d % statusEveryNth) == 0)
 		{
-			long double est = static_cast<long double>(x) / static_cast<long double>(y);
-			if (std::abs(pi-est) < std::abs(pi-closest))
-			{
-				std::cout << x << "/" << y << "=" << est << "\n";
-				a = x;
-				b = y;
-				closest = est;
-			}
+			float percentComplete = (static_cast<float>(d) / static_cast<float>(range))*100;
+			std::cout << "\n    STATUS\n    " << percentComplete << "% COMPLETED.\n    " << d << " of " << highest << ".\n";
+		}
+		*/
+
+		long double dAccurate = static_cast<long double>(d);
+		long long int n = std::llround(dAccurate * pi);
+		long double est = n / dAccurate;
+
+		if (std::abs(pi-est) < std::abs(pi-closest))
+		{
+			std::cout << "NEW BEST: " << n << " / " << d << " = " << est << "!\n";
+
+			a = n;
+			b = d;
+			closest = est;
 		}
 	}
 }
